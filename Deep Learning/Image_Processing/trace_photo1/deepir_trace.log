@@ -1,0 +1,308 @@
+
+==============================================================================
+[Alg.1 lines 1-2]  Input image and target size    (0.00s)
+  paper  : Sec. 3: input = RGB image O and target aspect ratio eps; output = pixel mapping Phi and image R
+  formula: eps = W_t / W ;  W_t = 8 * round(ratio * W / 8)   (three VGG pools need multiples of 8)
+  code   : deepir.py:281 deepir()  |  deepir.py:342 load_image()
+==============================================================================
+input O          : 512 x 336 px (W x H)
+requested ratio  : 0.6
+target width W_t : 304   ->  effective eps = 0.5938
+per-level geometry (VGG-19 relu1_1 .. relu4_1):
+  level 1: C= 64  h= 336  w= 512  ->  target w= 304  (UrS removes k=208 columns)
+  level 2: C=128  h= 168  w= 256  ->  target w= 152  (UrS removes k=104 columns)
+  level 3: C=256  h=  84  w= 128  ->  target w=  76  (UrS removes k=52 columns)
+  level 4: C=512  h=  42  w=  64  ->  target w=  38  (UrS removes k=26 columns)
+
+==============================================================================
+[Alg.1 line 4]  Deep feature pyramid of the original image    (0.58s)
+  paper  : Sec. 3.1: pre-trained VGG-19 gives {F_O^L}, L=1..4 (higher layers are too small to reconstruct from)
+  formula: F_O^L = VGG19[:relu_L_1](O) ;  importance m^L(i,j) = sum_c F_O^L(i,j,c)   (Eq. 1)
+  code   : deepir.py:83 encode()
+==============================================================================
+  F_O^1: shape ( 64, 336, 512)  mean=  0.264  max=   12.77  exact zeros= 35.7% (ReLU sparsity)
+  F_O^2: shape (128, 168, 256)  mean=  0.517  max=   29.89  exact zeros= 50.0% (ReLU sparsity)
+  F_O^3: shape (256,  84, 128)  mean=  0.840  max=   65.15  exact zeros= 62.8% (ReLU sparsity)
+  F_O^4: shape (512,  42,  64)  mean=  0.950  max=   99.31  exact zeros= 77.0% (ReLU sparsity)
+
+==============================================================================
+[Alg.1 lines 5-6]  UrS of F_O^4  ->  F_R''^4 = F_R^4    (0.11s)
+  paper  : Sec. 3.2 Uniform Re-Sampling: uniformly remove columns in the cumulative obscurity map
+  formula: m=sum_c F; u=-sum_i m; u^=minmax(u); s=cumsum(u^); tau=s(w)/k; remove column j if s(j-1) <= (r-0.5)*tau < s(j); keep the rest in order
+  code   : deepir.py:100 urs()
+==============================================================================
+  F_O: (512,42,64)  ->  F_R'': (512,42,38)   remove k = 26 of 64 columns
+  tau = s(w)/k = 44.0153 / 26 = 1.69290
+  sample lines falling in distinct bins: 26 of 26;  top-up columns added: 0
+  removed columns (first 12): [1, 4, 6, 9, 11, 14, 16, 18, 21, 23, 26, 29]
+  mean obscurity of removed columns 0.752  vs kept columns 0.644   (removed are the more obscure ones)
+  check removed-count == w - w_t : OK
+  check Eq. 5  F_R'' == F_O[:, :, keep] : OK
+  phi^4 is exact: retargeted column k  <->  original column keep[k]  (line 6: F_R^4 <- F_R''^4)
+  distinct source columns used: 38 of 64;  vertical shift = 0 by construction
+
+==============================================================================
+[Alg.1 line 10]  UrS of F_O^3  ->  F_R''^3    (0.00s)
+  paper  : Sec. 3.2 Uniform Re-Sampling: uniformly remove columns in the cumulative obscurity map
+  formula: m=sum_c F; u=-sum_i m; u^=minmax(u); s=cumsum(u^); tau=s(w)/k; remove column j if s(j-1) <= (r-0.5)*tau < s(j); keep the rest in order
+  code   : deepir.py:100 urs()
+==============================================================================
+  F_O: (256,84,128)  ->  F_R'': (256,84,76)   remove k = 52 of 128 columns
+  tau = s(w)/k = 82.3936 / 52 = 1.58449
+  sample lines falling in distinct bins: 52 of 52;  top-up columns added: 0
+  removed columns (first 12): [2, 5, 7, 10, 13, 16, 19, 21, 24, 27, 30, 32]
+  mean obscurity of removed columns 0.705  vs kept columns 0.602   (removed are the more obscure ones)
+  check removed-count == w - w_t : OK
+  check Eq. 5  F_R'' == F_O[:, :, keep] : OK
+
+==============================================================================
+[Alg.1 line 9]  Feature deconvolution  ->  F_R'^3    (1.28s)
+  paper  : Sec. 3.3, Eq. 6 (as in Deep Image Analogy): find lower-level features whose CNN response reproduces the retargeted features of the level above; solved by L-BFGS
+  formula: minimise ||CNN_3^4(x) - F_R^4||^2 over x (shape of F_R''^3); start x = F_R''
+  code   : deepir.py:135 deconv()  |  deepir.py:92 step()
+==============================================================================
+  target F_R^4: (512, 42, 38)   x = F_R'^3: (256, 84, 76)
+  L-BFGS closure evaluations: 46
+  loss  start 3.838e+06  ->  end 7.33e+05   (x0.191 of start; relative residual sqrt(loss)/||target|| = 0.294)
+  F_R' differs from its initialisation F_R'' by 73.5% (relative L2)
+  negative entries in F_R' (unconstrained x): 35.9%
+
+==============================================================================
+[Alg.1 lines 11-12]  Nearest-neighbour fields phi' and phi'' at level 3    (0.60s)
+  paper  : Sec. 3.3: phi' maps F_R' -> F_O, phi'' maps F_R'' -> F_O (coarse-to-fine NNF search, as in Deep Image Analogy)
+  formula: phi'(p) = argmin_q patch-distance(F_R'(p), F_O(q)) within +-window of the up-sampled previous NNF; phi''(y,k) = (y, keep[k]) exactly
+  code   : _contextlib.py:176 patchmatch()  |  deepir.py:160 upsample_nnf()  |  deepir.py:124 colmap()
+==============================================================================
+  query grid (84, 76)  ->  original grid (84, 128);  3x3 patches
+  PatchMatch iterations  (cost = patch distance + smoothness penalty):
+    iter 0:  mean cost 1.29428   moved from init:   0.0%
+    iter 1:  mean cost 0.93144   moved from init:  53.5%
+    iter 2:  mean cost 0.87500   moved from init:  62.5%
+    iter 3:  mean cost 0.87484   moved from init:  62.7%
+    iter 4:  mean cost 0.87482   moved from init:  62.7%
+    iter 5:  mean cost 0.87482   moved from init:  62.8%
+  feature error of F_R' under init   : 1.29331
+  feature error of F_R' under phi'   : 0.70259   (after refinement)
+  feature error of F_R'' under phi'' : 0.00e+00   (exactness check, should be ~0)
+  feature error of F_R' under phi''  : 0.58625   (how well plain UrS explains F_R')
+  |phi' - phi''|: mean 0.33 px, max 5 px, identical at 56.6% of positions
+  phi' differs from the coarse estimate at 62.8% of positions
+
+==============================================================================
+[Alg.1 line 13]  Step-by-step NNF fusion  ->  phi^3    (0.01s)
+  paper  : Sec. 3.3, Eq. 7: weighted sum of the two NNFs (high-level phi' and low-level phi'')
+  formula: phi^3 = 0.7 * phi' + 0.30 * phi''  (rounded to integer coordinates), then median filter
+  code   : deepir.py:281 deepir()  |  deepir.py:246 median_nnf()
+==============================================================================
+  alpha^3 = 0.7
+  mean |phi - phi''| = 0.25 px;  median filter changed 1.9% of positions
+  columns: slope of source-x per output column 1.693  (uniform scaling would be 1.693)
+  distinct source columns referenced: 119 of 128  (93%)
+  mean vertical shift |phi_y - y| = 0.003 px (max 1);  horizontal fold-overs (x decreasing to the right) at 0.00% of positions
+
+==============================================================================
+[Alg.1 line 14]  Warp original features  ->  F_R^3    (0.00s)
+  paper  : Sec. 3.3: F_R^{L-1} is obtained by warping F_O^{L-1} with phi^{L-1}
+  formula: F_R^3(p) = F_O^3(phi^3(p))
+  code   : deepir.py:255 warp()
+==============================================================================
+  F_R^3: (256, 84, 76)   sum(F_R)/sum(F_O) = 0.6267  (width ratio is 0.594)
+
+==============================================================================
+[Alg.1 line 10]  UrS of F_O^2  ->  F_R''^2    (0.00s)
+  paper  : Sec. 3.2 Uniform Re-Sampling: uniformly remove columns in the cumulative obscurity map
+  formula: m=sum_c F; u=-sum_i m; u^=minmax(u); s=cumsum(u^); tau=s(w)/k; remove column j if s(j-1) <= (r-0.5)*tau < s(j); keep the rest in order
+  code   : deepir.py:100 urs()
+==============================================================================
+  F_O: (128,168,256)  ->  F_R'': (128,168,152)   remove k = 104 of 256 columns
+  tau = s(w)/k = 175.5186 / 104 = 1.68768
+  sample lines falling in distinct bins: 104 of 104;  top-up columns added: 0
+  removed columns (first 12): [2, 4, 7, 10, 12, 15, 18, 21, 24, 26, 29, 32]
+  mean obscurity of removed columns 0.732  vs kept columns 0.654   (removed are the more obscure ones)
+  check removed-count == w - w_t : OK
+  check Eq. 5  F_R'' == F_O[:, :, keep] : OK
+
+==============================================================================
+[Alg.1 line 9]  Feature deconvolution  ->  F_R'^2    (1.04s)
+  paper  : Sec. 3.3, Eq. 6 (as in Deep Image Analogy): find lower-level features whose CNN response reproduces the retargeted features of the level above; solved by L-BFGS
+  formula: minimise ||CNN_2^3(x) - F_R^3||^2 over x (shape of F_R''^2); start x = F_R''
+  code   : deepir.py:135 deconv()  |  deepir.py:92 step()
+==============================================================================
+  target F_R^3: (256, 84, 76)   x = F_R'^2: (128, 168, 152)
+  L-BFGS closure evaluations: 46
+  loss  start 4.852e+06  ->  end 3.78e+05   (x0.078 of start; relative residual sqrt(loss)/||target|| = 0.211)
+  F_R' differs from its initialisation F_R'' by 113.1% (relative L2)
+  negative entries in F_R' (unconstrained x): 30.7%
+
+==============================================================================
+[Alg.1 lines 11-12]  Nearest-neighbour fields phi' and phi'' at level 2    (0.94s)
+  paper  : Sec. 3.3: phi' maps F_R' -> F_O, phi'' maps F_R'' -> F_O (coarse-to-fine NNF search, as in Deep Image Analogy)
+  formula: phi'(p) = argmin_q patch-distance(F_R'(p), F_O(q)) within +-window of the up-sampled previous NNF; phi''(y,k) = (y, keep[k]) exactly
+  code   : _contextlib.py:176 patchmatch()  |  deepir.py:160 upsample_nnf()  |  deepir.py:124 colmap()
+==============================================================================
+  query grid (168, 152)  ->  original grid (168, 256);  3x3 patches
+  PatchMatch iterations  (cost = patch distance + smoothness penalty):
+    iter 0:  mean cost 1.74479   moved from init:   0.0%
+    iter 1:  mean cost 1.60710   moved from init:  27.0%
+    iter 2:  mean cost 1.57406   moved from init:  37.7%
+    iter 3:  mean cost 1.57313   moved from init:  38.5%
+    iter 4:  mean cost 1.57298   moved from init:  38.7%
+    iter 5:  mean cost 1.57283   moved from init:  38.8%
+  feature error of F_R' under init   : 1.73387
+  feature error of F_R' under phi'   : 1.46540   (after refinement)
+  feature error of F_R'' under phi'' : 0.00e+00   (exactness check, should be ~0)
+  feature error of F_R' under phi''  : 1.36569   (how well plain UrS explains F_R')
+  |phi' - phi''|: mean 0.55 px, max 8 px, identical at 44.3% of positions
+  phi' differs from the coarse estimate at 38.8% of positions
+
+==============================================================================
+[Alg.1 line 13]  Step-by-step NNF fusion  ->  phi^2    (0.00s)
+  paper  : Sec. 3.3, Eq. 7: weighted sum of the two NNFs (high-level phi' and low-level phi'')
+  formula: phi^2 = 0.6 * phi' + 0.40 * phi''  (rounded to integer coordinates), then median filter
+  code   : deepir.py:281 deepir()  |  deepir.py:246 median_nnf()
+==============================================================================
+  alpha^2 = 0.6
+  mean |phi - phi''| = 0.39 px;  median filter changed 4.7% of positions
+  columns: slope of source-x per output column 1.689  (uniform scaling would be 1.689)
+  distinct source columns referenced: 251 of 256  (98%)
+  mean vertical shift |phi_y - y| = 0.019 px (max 1);  horizontal fold-overs (x decreasing to the right) at 0.00% of positions
+
+==============================================================================
+[Alg.1 line 14]  Warp original features  ->  F_R^2    (0.00s)
+  paper  : Sec. 3.3: F_R^{L-1} is obtained by warping F_O^{L-1} with phi^{L-1}
+  formula: F_R^2(p) = F_O^2(phi^2(p))
+  code   : deepir.py:255 warp()
+==============================================================================
+  F_R^2: (128, 168, 152)   sum(F_R)/sum(F_O) = 0.6145  (width ratio is 0.594)
+
+==============================================================================
+[Alg.1 line 10]  UrS of F_O^1  ->  F_R''^1    (0.00s)
+  paper  : Sec. 3.2 Uniform Re-Sampling: uniformly remove columns in the cumulative obscurity map
+  formula: m=sum_c F; u=-sum_i m; u^=minmax(u); s=cumsum(u^); tau=s(w)/k; remove column j if s(j-1) <= (r-0.5)*tau < s(j); keep the rest in order
+  code   : deepir.py:100 urs()
+==============================================================================
+  F_O: (64,336,512)  ->  F_R'': (64,336,304)   remove k = 208 of 512 columns
+  tau = s(w)/k = 453.6560 / 208 = 2.18104
+  sample lines falling in distinct bins: 208 of 208;  top-up columns added: 0
+  removed columns (first 12): [1, 4, 6, 9, 11, 13, 16, 18, 20, 23, 25, 27]
+  mean obscurity of removed columns 0.901  vs kept columns 0.876   (removed are the more obscure ones)
+  check removed-count == w - w_t : OK
+  check Eq. 5  F_R'' == F_O[:, :, keep] : OK
+
+==============================================================================
+[Alg.1 line 9]  Feature deconvolution  ->  F_R'^1    (1.75s)
+  paper  : Sec. 3.3, Eq. 6 (as in Deep Image Analogy): find lower-level features whose CNN response reproduces the retargeted features of the level above; solved by L-BFGS
+  formula: minimise ||CNN_1^2(x) - F_R^2||^2 over x (shape of F_R''^1); start x = F_R''
+  code   : deepir.py:135 deconv()  |  deepir.py:92 step()
+==============================================================================
+  target F_R^2: (128, 168, 152)   x = F_R'^1: (64, 336, 304)
+  L-BFGS closure evaluations: 47
+  loss  start 4.383e+06  ->  end 2.968e+05   (x0.068 of start; relative residual sqrt(loss)/||target|| = 0.259)
+  F_R' differs from its initialisation F_R'' by 99.3% (relative L2)
+  negative entries in F_R' (unconstrained x): 23.4%
+
+==============================================================================
+[Alg.1 lines 11-12]  Nearest-neighbour fields phi' and phi'' at level 1    (2.06s)
+  paper  : Sec. 3.3: phi' maps F_R' -> F_O, phi'' maps F_R'' -> F_O (coarse-to-fine NNF search, as in Deep Image Analogy)
+  formula: phi'(p) = argmin_q patch-distance(F_R'(p), F_O(q)) within +-window of the up-sampled previous NNF; phi''(y,k) = (y, keep[k]) exactly
+  code   : _contextlib.py:176 patchmatch()  |  deepir.py:160 upsample_nnf()  |  deepir.py:124 colmap()
+==============================================================================
+  query grid (336, 304)  ->  original grid (336, 512);  3x3 patches
+  PatchMatch iterations  (cost = patch distance + smoothness penalty):
+    iter 0:  mean cost 1.04629   moved from init:   0.0%
+    iter 1:  mean cost 0.98855   moved from init:  15.6%
+    iter 2:  mean cost 0.97268   moved from init:  23.8%
+    iter 3:  mean cost 0.96907   moved from init:  25.4%
+    iter 4:  mean cost 0.96787   moved from init:  25.9%
+    iter 5:  mean cost 0.96725   moved from init:  26.1%
+  feature error of F_R' under init   : 1.04419
+  feature error of F_R' under phi'   : 0.94582   (after refinement)
+  feature error of F_R'' under phi'' : 0.00e+00   (exactness check, should be ~0)
+  feature error of F_R' under phi''  : 1.02086   (how well plain UrS explains F_R')
+  |phi' - phi''|: mean 7.17 px, max 32 px, identical at 2.1% of positions
+  phi' differs from the coarse estimate at 26.1% of positions
+
+==============================================================================
+[Alg.1 line 13]  Step-by-step NNF fusion  ->  phi^1    (0.01s)
+  paper  : Sec. 3.3, Eq. 7: weighted sum of the two NNFs (high-level phi' and low-level phi'')
+  formula: phi^1 = 0.5 * phi' + 0.50 * phi''  (rounded to integer coordinates), then median filter
+  code   : deepir.py:281 deepir()  |  deepir.py:246 median_nnf()
+==============================================================================
+  alpha^1 = 0.5
+  mean |phi - phi''| = 3.58 px;  median filter changed 5.6% of positions
+  columns: slope of source-x per output column 1.686  (uniform scaling would be 1.686)
+  distinct source columns referenced: 506 of 512  (99%)
+  mean vertical shift |phi_y - y| = 0.075 px (max 3);  horizontal fold-overs (x decreasing to the right) at 0.00% of positions
+
+==============================================================================
+[Alg.1 line 14]  Warp original features  ->  F_R^1    (0.00s)
+  paper  : Sec. 3.3: F_R^{L-1} is obtained by warping F_O^{L-1} with phi^{L-1}
+  formula: F_R^1(p) = F_O^1(phi^1(p))
+  code   : deepir.py:255 warp()
+==============================================================================
+  F_R^1: (64, 336, 304)   sum(F_R)/sum(F_O) = 0.5981  (width ratio is 0.594)
+  -> loop finished (line 15)
+
+==============================================================================
+[Alg.1 lines 16-17]  Pixel mapping and patch voting    (0.00s)
+  paper  : Sec. 3.3: the lowest-level NNF is taken as the pixel mapping; R averages the original pixels that the overlapping patches vote for
+  formula: Phi = phi^1 ;  R(p) = (1/9) * sum over the 3x3 neighbours x of O(Phi(x) - (x - p))
+  code   : deepir.py:262 vote()
+==============================================================================
+  Phi: (2, 336, 304)   voting radius 1 -> n = 9
+  R: 304 x 336 px  (W x H)
+
+==============================================================================
+[Paper Sec. 4.2]  Quality metrics of the paper: FRR and FD    (0.00s)
+  paper  : Eq. 8-9: feature remain ratio (larger is better) and feature dissimilarity (smaller is better)
+  formula: features of the retargeted image R are recomputed with VGG-19 and compared with F_O
+  code   : deepir.py:83 encode()
+==============================================================================
+  level | FRR deepir FRR bicubic |    FD deepir   FD bicubic
+      1 |     0.5928      0.6038 |    130625.55    124937.20
+      2 |     0.5993      0.6404 |   4225309.00   1444363.25
+      3 |     0.6042      0.6552 |   8445884.00   3225296.00
+      4 |     0.6086      0.6670 |   4943507.50   3661107.50
+  mean  |     0.6012      0.6416 |   4436331.51   2113925.99
+  FD per feature element (size independent): deepir 3.13256   bicubic 1.72871
+
+==============================================================================
+SUMMARY - Algorithm 1 line coverage
+==============================================================================
+  line  1  x1   Input: one RGB image O, target aspect ratio eps                deepir.py:281 deepir()
+  line  2  x1   Output: pixel mapping Phi_{r->o} and retargeted image R        deepir.py:281 deepir()
+  line  4  x1   {F_O^L} (L=1..4) <- feed O to VGG-19                           deepir.py:83 encode()
+  line  5  x1   F_R''^4 <- resize F_O^4 by UrS and eps                         deepir.py:100 urs()
+  line  6  x1   F_R^4 <- F_R''^4                                               deepir.py:124 colmap()
+  line  8  x3   for L = 4 to 2 do                                              deepir.py:281 deepir()
+  line  9  x3   F_R'^{L-1} <- solve Eq. (6)   [feature deconvolution, L-BFGS]  deepir.py:135 deconv()
+  line 10  x3   F_R''^{L-1} <- resize F_O^{L-1} by UrS and eps                 deepir.py:100 urs()
+  line 11  x3   phi_{r'->o}^{L-1} <- NNF mapping F_R'^{L-1} to F_O^{L-1}       _contextlib.py:176 patchmatch()
+  line 12  x3   phi_{r''->o}^{L-1} <- NNF mapping F_R''^{L-1} to F_O^{L-1}     deepir.py:124 colmap()
+  line 13  x3   phi_{r->o}^{L-1} <- fuse the two NNFs by Eq. (7)               deepir.py:281 deepir()
+  line 14  x3   F_R^{L-1} <- F_O^{L-1}(phi_{r->o}^{L-1})                       deepir.py:255 warp()
+  line 15  x3   end for                                                        deepir.py:281 deepir()
+  line 16  x1   Phi_{r->o} <- phi_{r->o}^1                                     deepir.py:281 deepir()
+  line 17  x1   R <- 1/n * sum_{x in N(p)} O(Phi_{r->o}(x))                    deepir.py:262 vote()
+
+timing per step:
+     0.00s  Alg.1 lines 1-2      Input image and target size
+     0.58s  Alg.1 line 4         Deep feature pyramid of the original image
+     0.11s  Alg.1 lines 5-6      UrS of F_O^4  ->  F_R''^4 = F_R^4
+     0.00s  Alg.1 line 10        UrS of F_O^3  ->  F_R''^3
+     1.28s  Alg.1 line 9         Feature deconvolution  ->  F_R'^3
+     0.60s  Alg.1 lines 11-12    Nearest-neighbour fields phi' and phi'' at level 3
+     0.01s  Alg.1 line 13        Step-by-step NNF fusion  ->  phi^3
+     0.00s  Alg.1 line 14        Warp original features  ->  F_R^3
+     0.00s  Alg.1 line 10        UrS of F_O^2  ->  F_R''^2
+     1.04s  Alg.1 line 9         Feature deconvolution  ->  F_R'^2
+     0.94s  Alg.1 lines 11-12    Nearest-neighbour fields phi' and phi'' at level 2
+     0.00s  Alg.1 line 13        Step-by-step NNF fusion  ->  phi^2
+     0.00s  Alg.1 line 14        Warp original features  ->  F_R^2
+     0.00s  Alg.1 line 10        UrS of F_O^1  ->  F_R''^1
+     1.75s  Alg.1 line 9         Feature deconvolution  ->  F_R'^1
+     2.06s  Alg.1 lines 11-12    Nearest-neighbour fields phi' and phi'' at level 1
+     0.01s  Alg.1 line 13        Step-by-step NNF fusion  ->  phi^1
+     0.00s  Alg.1 line 14        Warp original features  ->  F_R^1
+     0.00s  Alg.1 lines 16-17    Pixel mapping and patch voting
+    14.11s  total (including tracing overhead)

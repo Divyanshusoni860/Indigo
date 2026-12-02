@@ -1,0 +1,12 @@
+# DeepIR (PyTorch) -- tested design target: Python 3.9-3.12, NVIDIA GTX 1650 (4 GB)
+#
+# IMPORTANT: install the CUDA build of torch FIRST, using the command from
+# https://pytorch.org/get-started/locally/ (pick pip + your CUDA version), e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# (a plain `pip install torch` on Windows gives a CPU-only build)
+#
+# Then:  pip install -r requirements.txt   (torch lines below are satisfied already)
+torch>=2.0
+torchvision>=0.15
+numpy>=1.23
+pillow>=9.1

@@ -1,0 +1,720 @@
+====================================================================================================
+ SEAM CARVING - CALL LOG
+ started : 2026-12-01T22:13:40
+ runtime : python 3.10.19 | numpy 1.26.4 | opencv 4.13.0 | Windows-10-10.0.26200-SP0
+ legend  :
+            CRITICAL algorithm core: a bug or slowdown here breaks / dominates the whole program
+            HIGH     major pipeline stage the core depends on
+            MEDIUM   supporting step (setup, I/O, compilation)
+            LOW      UI glue / tiny helper / bookkeeping
+ format  : +seconds  <indent = call depth>  ▶ enter / ◀ exit(duration)
+====================================================================================================
++   0.0003s ▶ main [CRITICAL] call#1 caller=<root> args=()
++   0.0003s │  ▶ parse_args [LOW] call#1 caller=main args=(None)
++   0.0046s │  ◀ parse_args 4.275 ms
++   0.1175s  # args: {'image': None, 'axis': 'width', 'energy': 'backward', 'max_seams': 0, 'max_dim': 900, 'backend': 'auto', 'headless': False, 'delta': 0, 'out_dir': 'seam_out', 'log_dir': 'logs', 'log_detail': 25}
++   0.1175s │  ▶ load_image [MEDIUM] call#1 caller=main args=(None, 900)
++   0.1176s │  │  ▶ make_demo_image [MEDIUM] call#1 caller=load_image args=()
++   0.1368s │  │  ◀ make_demo_image 19.187 ms
++   0.1368s │  ◀ load_image 19.281 ms
++   0.1369s │  ▶ SeamCarver.__init__ [MEDIUM] call#1 caller=main args=(<SeamCarver>, ndarray(340, 520, 3):uint8, vertical=True, mode=0, max_seams=None, backend='auto', cache_dir='D:\\Indigo\\Deep Learning\\Image_Pro...)
++   0.1370s │  │  ▶ load_cpp_backend [HIGH] call#1 caller=SeamCarver.__init__ args=('D:\\Indigo\\Deep Learning\\Image_Pro...)
++   0.1370s │  │  │  ▶ compile_cpp_kernel [MEDIUM] call#1 caller=load_cpp_backend args=('D:\\Indigo\\Deep Learning\\Image_Pro...)
++   0.1603s  # no C++ compiler found on PATH -> numpy backend will be used
++   0.1604s │  │  │  ◀ compile_cpp_kernel 23.344 ms
++   0.1604s │  │  ◀ load_cpp_backend 23.374 ms
++   0.1684s │  ◀ SeamCarver.__init__ 31.450 ms
++   0.1685s │  ▶ SeamCarver.compute_seams [CRITICAL] call#1 caller=main args=(<SeamCarver>)
++   0.1751s │  │  ▶ SeamCarver._w [LOW] call#1 caller=SeamCarver.compute_seams args=(<SeamCarver>, ndarray(340, 520):float32)
++   0.1752s │  │  ◀ SeamCarver._w 0.002 ms
++   0.1752s │  │  ▶ numpy_order [CRITICAL] call#1 caller=SeamCarver.compute_seams args=(ndarray(340, 520):float32, 260, 0)
++   0.1757s │  │  │  ▶ find_seam_numpy [CRITICAL] call#1 caller=numpy_order args=(ndarray(340, 520):float32, 0)
++   0.1758s │  │  │  │  ▶ energy_backward [HIGH] call#1 caller=find_seam_numpy args=(ndarray(340, 520):float32)
++   0.1778s │  │  │  │  ◀ energy_backward 2.007 ms
++   0.1894s │  │  │  ◀ find_seam_numpy 13.689 ms
++   0.1902s │  │  │  ▶ find_seam_numpy [CRITICAL] call#2 caller=numpy_order args=(ndarray(340, 519):float32, 0)
++   0.1904s │  │  │  │  ▶ energy_backward [HIGH] call#2 caller=find_seam_numpy args=(ndarray(340, 519):float32)
++   0.1925s │  │  │  │  ◀ energy_backward 2.014 ms
++   0.2027s │  │  │  ◀ find_seam_numpy 12.377 ms
++   0.2037s │  │  │  ▶ find_seam_numpy [CRITICAL] call#3 caller=numpy_order args=(ndarray(340, 518):float32, 0)
++   0.2038s │  │  │  │  ▶ energy_backward [HIGH] call#3 caller=find_seam_numpy args=(ndarray(340, 518):float32)
++   0.2060s │  │  │  │  ◀ energy_backward 2.165 ms
++   0.2143s │  │  │  ◀ find_seam_numpy 10.471 ms
++   0.2149s │  │  │  ▶ find_seam_numpy [CRITICAL] call#4 caller=numpy_order args=(ndarray(340, 517):float32, 0)
++   0.2151s │  │  │  │  ▶ energy_backward [HIGH] call#4 caller=find_seam_numpy args=(ndarray(340, 517):float32)
++   0.2178s │  │  │  │  ◀ energy_backward 2.717 ms
++   0.2272s │  │  │  ◀ find_seam_numpy 12.184 ms
++   0.2277s │  │  │  ▶ find_seam_numpy [CRITICAL] call#5 caller=numpy_order args=(ndarray(340, 516):float32, 0)
++   0.2279s │  │  │  │  ▶ energy_backward [HIGH] call#5 caller=find_seam_numpy args=(ndarray(340, 516):float32)
++   0.2303s │  │  │  │  ◀ energy_backward 2.389 ms
++   0.2435s │  │  │  ◀ find_seam_numpy 15.600 ms
++   0.2440s │  │  │  ▶ find_seam_numpy [CRITICAL] call#6 caller=numpy_order args=(ndarray(340, 515):float32, 0)
++   0.2442s │  │  │  │  ▶ energy_backward [HIGH] call#6 caller=find_seam_numpy args=(ndarray(340, 515):float32)
++   0.2471s │  │  │  │  ◀ energy_backward 2.820 ms
++   0.2599s │  │  │  ◀ find_seam_numpy 15.729 ms
++   0.2606s │  │  │  ▶ find_seam_numpy [CRITICAL] call#7 caller=numpy_order args=(ndarray(340, 514):float32, 0)
++   0.2607s │  │  │  │  ▶ energy_backward [HIGH] call#7 caller=find_seam_numpy args=(ndarray(340, 514):float32)
++   0.2631s │  │  │  │  ◀ energy_backward 2.319 ms
++   0.2754s │  │  │  ◀ find_seam_numpy 14.700 ms
++   0.2764s │  │  │  ▶ find_seam_numpy [CRITICAL] call#8 caller=numpy_order args=(ndarray(340, 513):float32, 0)
++   0.2765s │  │  │  │  ▶ energy_backward [HIGH] call#8 caller=find_seam_numpy args=(ndarray(340, 513):float32)
++   0.2790s │  │  │  │  ◀ energy_backward 2.539 ms
++   0.2885s │  │  │  ◀ find_seam_numpy 12.088 ms
++   0.2892s │  │  │  ▶ find_seam_numpy [CRITICAL] call#9 caller=numpy_order args=(ndarray(340, 512):float32, 0)
++   0.2893s │  │  │  │  ▶ energy_backward [HIGH] call#9 caller=find_seam_numpy args=(ndarray(340, 512):float32)
++   0.2914s │  │  │  │  ◀ energy_backward 2.093 ms
++   0.3077s │  │  │  ◀ find_seam_numpy 18.411 ms
++   0.3083s │  │  │  ▶ find_seam_numpy [CRITICAL] call#10 caller=numpy_order args=(ndarray(340, 511):float32, 0)
++   0.3084s │  │  │  │  ▶ energy_backward [HIGH] call#10 caller=find_seam_numpy args=(ndarray(340, 511):float32)
++   0.3111s │  │  │  │  ◀ energy_backward 2.612 ms
++   0.3210s │  │  │  ◀ find_seam_numpy 12.586 ms
++   0.3216s │  │  │  ▶ find_seam_numpy [CRITICAL] call#11 caller=numpy_order args=(ndarray(340, 510):float32, 0)
++   0.3218s │  │  │  │  ▶ energy_backward [HIGH] call#11 caller=find_seam_numpy args=(ndarray(340, 510):float32)
++   0.3242s │  │  │  │  ◀ energy_backward 2.445 ms
++   0.3341s │  │  │  ◀ find_seam_numpy 12.392 ms
++   0.3347s │  │  │  ▶ find_seam_numpy [CRITICAL] call#12 caller=numpy_order args=(ndarray(340, 509):float32, 0)
++   0.3348s │  │  │  │  ▶ energy_backward [HIGH] call#12 caller=find_seam_numpy args=(ndarray(340, 509):float32)
++   0.3375s │  │  │  │  ◀ energy_backward 2.620 ms
++   0.3462s │  │  │  ◀ find_seam_numpy 11.368 ms
++   0.3469s │  │  │  ▶ find_seam_numpy [CRITICAL] call#13 caller=numpy_order args=(ndarray(340, 508):float32, 0)
++   0.3470s │  │  │  │  ▶ energy_backward [HIGH] call#13 caller=find_seam_numpy args=(ndarray(340, 508):float32)
++   0.3502s │  │  │  │  ◀ energy_backward 3.157 ms
++   0.3585s │  │  │  ◀ find_seam_numpy 11.482 ms
++   0.3590s │  │  │  ▶ find_seam_numpy [CRITICAL] call#14 caller=numpy_order args=(ndarray(340, 507):float32, 0)
++   0.3596s │  │  │  │  ▶ energy_backward [HIGH] call#14 caller=find_seam_numpy args=(ndarray(340, 507):float32)
++   0.3646s │  │  │  │  ◀ energy_backward 4.844 ms
++   0.3794s │  │  │  ◀ find_seam_numpy 19.834 ms
++   0.3800s │  │  │  ▶ find_seam_numpy [CRITICAL] call#15 caller=numpy_order args=(ndarray(340, 506):float32, 0)
++   0.3801s │  │  │  │  ▶ energy_backward [HIGH] call#15 caller=find_seam_numpy args=(ndarray(340, 506):float32)
++   0.3834s │  │  │  │  ◀ energy_backward 3.184 ms
++   0.3938s │  │  │  ◀ find_seam_numpy 13.712 ms
++   0.3944s │  │  │  ▶ find_seam_numpy [CRITICAL] call#16 caller=numpy_order args=(ndarray(340, 505):float32, 0)
++   0.3945s │  │  │  │  ▶ energy_backward [HIGH] call#16 caller=find_seam_numpy args=(ndarray(340, 505):float32)
++   0.3966s │  │  │  │  ◀ energy_backward 2.080 ms
++   0.4087s │  │  │  ◀ find_seam_numpy 14.143 ms
++   0.4099s │  │  │  ▶ find_seam_numpy [CRITICAL] call#17 caller=numpy_order args=(ndarray(340, 504):float32, 0)
++   0.4101s │  │  │  │  ▶ energy_backward [HIGH] call#17 caller=find_seam_numpy args=(ndarray(340, 504):float32)
++   0.4149s │  │  │  │  ◀ energy_backward 4.621 ms
++   0.4276s │  │  │  ◀ find_seam_numpy 17.510 ms
++   0.4282s │  │  │  ▶ find_seam_numpy [CRITICAL] call#18 caller=numpy_order args=(ndarray(340, 503):float32, 0)
++   0.4283s │  │  │  │  ▶ energy_backward [HIGH] call#18 caller=find_seam_numpy args=(ndarray(340, 503):float32)
++   0.4308s │  │  │  │  ◀ energy_backward 2.393 ms
++   0.4422s │  │  │  ◀ find_seam_numpy 13.896 ms
++   0.4427s │  │  │  ▶ find_seam_numpy [CRITICAL] call#19 caller=numpy_order args=(ndarray(340, 502):float32, 0)
++   0.4428s │  │  │  │  ▶ energy_backward [HIGH] call#19 caller=find_seam_numpy args=(ndarray(340, 502):float32)
++   0.4457s │  │  │  │  ◀ energy_backward 2.862 ms
++   0.4560s │  │  │  ◀ find_seam_numpy 13.280 ms
++   0.4568s │  │  │  ▶ find_seam_numpy [CRITICAL] call#20 caller=numpy_order args=(ndarray(340, 501):float32, 0)
++   0.4569s │  │  │  │  ▶ energy_backward [HIGH] call#20 caller=find_seam_numpy args=(ndarray(340, 501):float32)
++   0.4589s │  │  │  │  ◀ energy_backward 1.979 ms
++   0.4672s │  │  │  ◀ find_seam_numpy 10.326 ms
++   0.4677s │  │  │  ▶ find_seam_numpy [CRITICAL] call#21 caller=numpy_order args=(ndarray(340, 500):float32, 0)
++   0.4678s │  │  │  │  ▶ energy_backward [HIGH] call#21 caller=find_seam_numpy args=(ndarray(340, 500):float32)
++   0.4699s │  │  │  │  ◀ energy_backward 2.108 ms
++   0.4778s │  │  │  ◀ find_seam_numpy 10.033 ms
++   0.4783s │  │  │  ▶ find_seam_numpy [CRITICAL] call#22 caller=numpy_order args=(ndarray(340, 499):float32, 0)
++   0.4784s │  │  │  │  ▶ energy_backward [HIGH] call#22 caller=find_seam_numpy args=(ndarray(340, 499):float32)
++   0.4800s │  │  │  │  ◀ energy_backward 1.595 ms
++   0.4888s │  │  │  ◀ find_seam_numpy 10.382 ms
++   0.4895s │  │  │  ▶ find_seam_numpy [CRITICAL] call#23 caller=numpy_order args=(ndarray(340, 498):float32, 0)
++   0.4896s │  │  │  │  ▶ energy_backward [HIGH] call#23 caller=find_seam_numpy args=(ndarray(340, 498):float32)
++   0.4915s │  │  │  │  ◀ energy_backward 1.849 ms
++   0.5008s │  │  │  ◀ find_seam_numpy 11.213 ms
++   0.5015s │  │  │  ▶ find_seam_numpy [CRITICAL] call#24 caller=numpy_order args=(ndarray(340, 497):float32, 0)
++   0.5016s │  │  │  │  ▶ energy_backward [HIGH] call#24 caller=find_seam_numpy args=(ndarray(340, 497):float32)
++   0.5039s │  │  │  │  ◀ energy_backward 2.213 ms
++   0.5162s │  │  │  ◀ find_seam_numpy 14.624 ms
++   0.5168s │  │  │  ▶ find_seam_numpy [CRITICAL] call#25 caller=numpy_order args=(ndarray(340, 496):float32, 0)
++   0.5170s │  │  │  │  ▶ energy_backward [HIGH] call#25 caller=find_seam_numpy args=(ndarray(340, 496):float32)
++   0.5188s │  │  │  │  ◀ energy_backward 1.850 ms
++   0.5268s │  │  │  ◀ find_seam_numpy 9.910 ms
++   0.5274s │  │  │  … find_seam_numpy: further calls are counted but not logged line-by-line
++   0.5274s │  │  │  │  … energy_backward: further calls are counted but not logged line-by-line
++   3.3807s │  │  ◀ numpy_order 3205.439 ms
++   3.3809s │  │  ▶ SeamCarver._w [LOW] call#2 caller=SeamCarver.compute_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++   3.3813s │  │  ◀ SeamCarver._w 0.002 ms
++   3.3814s  # seam order computed: 260 seams, backend=numpy, energy=backward, 3212.8 ms
++   3.3815s │  ◀ SeamCarver.compute_seams 3212.970 ms
++   3.3819s │  ▶ Viewer.__init__ [MEDIUM] call#1 caller=main args=(<Viewer>, <SeamCarver>, 0, 1, 'seam_out')
++   3.3821s │  │  ▶ SeamCarver.energy_image [LOW] call#1 caller=Viewer.__init__ args=(<SeamCarver>)
++   3.3901s │  │  ◀ SeamCarver.energy_image 7.992 ms
++   3.3902s │  ◀ Viewer.__init__ 8.241 ms
++   3.3902s │  ▶ Viewer.run [HIGH] call#1 caller=main args=(<Viewer>)
++   3.5803s │  │  ▶ Viewer.on_trackbar [LOW] call#1 caller=Viewer.run args=(<Viewer>, 260)
++   3.5804s │  │  ◀ Viewer.on_trackbar 0.009 ms
++   3.5975s │  │  ▶ Viewer.render [HIGH] call#1 caller=Viewer.run args=(<Viewer>)
++   3.5976s │  │  │  ▶ SeamCarver.render_result [HIGH] call#1 caller=Viewer.render args=(<SeamCarver>, 0)
++   3.5981s │  │  │  ◀ SeamCarver.render_result 0.372 ms
++   3.5981s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#1 caller=Viewer.render args=(<SeamCarver>, 0, 1)
++   3.5984s │  │  │  ◀ SeamCarver.draw_overlay 0.218 ms
++   3.5985s │  │  │  ▶ Viewer.render_energy [LOW] call#1 caller=Viewer.render args=(<Viewer>, 0)
++   3.5999s │  │  │  │  ▶ _put [LOW] call#1 caller=Viewer.render_energy args=(ndarray(110, 520, 3):uint8, 'seam cost vs seam index (low = cheap..., <tuple>, 0.4)
++   3.6021s │  │  │  │  ◀ _put 1.953 ms
++   3.6026s │  │  │  ◀ Viewer.render_energy 4.077 ms
++   3.6031s │  │  │  ▶ Viewer.draw_hud [LOW] call#1 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 0, <tuple>, 5.023400000027323)
++   3.6032s │  │  │  │  ▶ _put [LOW] call#2 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'ORIGINAL 0 seam(s)   size 520x340  (..., <tuple>, 0.5)
++   3.6046s │  │  │  │  ◀ _put 1.291 ms
++   3.6047s │  │  │  │  ▶ _put [LOW] call#3 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'redraw 5.0 ms | energy=backward | ba..., <tuple>, 0.45)
++   3.6059s │  │  │  │  ◀ _put 1.075 ms
++   3.6059s │  │  │  │  ▶ _put [LOW] call#4 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'a/d +-1  z/c +-10  v overlay  m ener..., <tuple>, 0.4, <tuple>)
++   3.6071s │  │  │  │  ◀ _put 1.102 ms
++   3.6072s │  │  │  ◀ Viewer.draw_hud 3.937 ms
++   3.6072s │  │  │  ▶ _put [LOW] call#5 caller=Viewer.render args=(ndarray(340, 520, 3):uint8, '0 seam(s) painted [red]', <tuple>, 0.5)
++   3.6076s │  │  │  ◀ _put 0.365 ms
++   3.7200s │  │  ◀ Viewer.render 122.387 ms
++  10.1017s │  │  ▶ Viewer.on_trackbar [LOW] call#2 caller=Viewer.run args=(<Viewer>, 265)
++  10.1019s │  │  ◀ Viewer.on_trackbar 0.009 ms
++  10.1079s │  │  ▶ Viewer.on_trackbar [LOW] call#3 caller=Viewer.run args=(<Viewer>, 269)
++  10.1080s │  │  ◀ Viewer.on_trackbar 0.004 ms
++  10.1092s │  │  ▶ Viewer.render [HIGH] call#2 caller=Viewer.run args=(<Viewer>)
++  10.1092s │  │  │  ▶ SeamCarver.render_result [HIGH] call#2 caller=Viewer.render args=(<SeamCarver>, 9)
++  10.1093s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#1 caller=SeamCarver.render_result args=(<SeamCarver>, 9)
++  10.1093s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#3 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.1094s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.1094s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#4 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.1094s │  │  │  │  │  ◀ SeamCarver._w 0.000 ms
++  10.1178s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#5 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 529, 3):uint8)
++  10.1179s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.1183s │  │  │  │  ◀ SeamCarver.add_seams 8.981 ms
++  10.1183s │  │  │  ◀ SeamCarver.render_result 9.034 ms
++  10.1183s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#2 caller=Viewer.render args=(<SeamCarver>, 9, 1)
++  10.1195s │  │  │  ◀ SeamCarver.draw_overlay 1.149 ms
++  10.1195s │  │  │  ▶ Viewer.render_energy [LOW] call#2 caller=Viewer.render args=(<Viewer>, 9)
++  10.1204s │  │  │  │  ▶ _put [LOW] call#6 caller=Viewer.render_energy args=(ndarray(110, 520, 3):uint8, 'seam cost vs seam index (low = cheap..., <tuple>, 0.4)
++  10.1211s │  │  │  │  ◀ _put 0.651 ms
++  10.1213s │  │  │  ◀ Viewer.render_energy 1.764 ms
++  10.1216s │  │  │  ▶ Viewer.draw_hud [LOW] call#2 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 9, <tuple>, 12.122699999963515)
++  10.1216s │  │  │  │  ▶ _put [LOW] call#7 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'ADD 9 seam(s)   size 529x340  (orig ..., <tuple>, 0.5)
++  10.1223s │  │  │  │  ◀ _put 0.656 ms
++  10.1223s │  │  │  │  ▶ _put [LOW] call#8 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'redraw 12.1 ms | energy=backward | b..., <tuple>, 0.45)
++  10.1230s │  │  │  │  ◀ _put 0.628 ms
++  10.1230s │  │  │  │  ▶ _put [LOW] call#9 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'seam #9 cost 758', <tuple>, 0.45)
++  10.1233s │  │  │  │  ◀ _put 0.281 ms
++  10.1233s │  │  │  │  ▶ _put [LOW] call#10 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'a/d +-1  z/c +-10  v overlay  m ener..., <tuple>, 0.4, <tuple>)
++  10.1240s │  │  │  │  ◀ _put 0.678 ms
++  10.1241s │  │  │  ◀ Viewer.draw_hud 2.411 ms
++  10.1241s │  │  │  ▶ _put [LOW] call#11 caller=Viewer.render args=(ndarray(340, 520, 3):uint8, '9 seam(s) painted [red]', <tuple>, 0.5)
++  10.1245s │  │  │  ◀ _put 0.369 ms
++  10.1252s │  │  ◀ Viewer.render 15.998 ms
++  10.1485s │  │  ▶ Viewer.on_trackbar [LOW] call#4 caller=Viewer.run args=(<Viewer>, 272)
++  10.1487s │  │  ◀ Viewer.on_trackbar 0.007 ms
++  10.1492s │  │  ▶ Viewer.render [HIGH] call#3 caller=Viewer.run args=(<Viewer>)
++  10.1492s │  │  │  ▶ SeamCarver.render_result [HIGH] call#3 caller=Viewer.render args=(<SeamCarver>, 12)
++  10.1493s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#2 caller=SeamCarver.render_result args=(<SeamCarver>, 12)
++  10.1493s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#6 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.1494s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.1494s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#7 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.1495s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.1616s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#8 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 532, 3):uint8)
++  10.1618s │  │  │  │  │  ◀ SeamCarver._w 0.003 ms
++  10.1624s │  │  │  │  ◀ SeamCarver.add_seams 13.047 ms
++  10.1624s │  │  │  ◀ SeamCarver.render_result 13.123 ms
++  10.1624s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#3 caller=Viewer.render args=(<SeamCarver>, 12, 1)
++  10.1642s │  │  │  ◀ SeamCarver.draw_overlay 1.754 ms
++  10.1643s │  │  │  ▶ Viewer.render_energy [LOW] call#3 caller=Viewer.render args=(<Viewer>, 12)
++  10.1650s │  │  │  │  ▶ _put [LOW] call#12 caller=Viewer.render_energy args=(ndarray(110, 520, 3):uint8, 'seam cost vs seam index (low = cheap..., <tuple>, 0.4)
++  10.1664s │  │  │  │  ◀ _put 1.258 ms
++  10.1669s │  │  │  ◀ Viewer.render_energy 2.498 ms
++  10.1672s │  │  │  ▶ Viewer.draw_hud [LOW] call#3 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 12, <tuple>, 17.676100000244332)
++  10.1673s │  │  │  │  ▶ _put [LOW] call#13 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'ADD 12 seam(s)   size 532x340  (orig..., <tuple>, 0.5)
++  10.1686s │  │  │  │  ◀ _put 1.195 ms
++  10.1686s │  │  │  │  ▶ _put [LOW] call#14 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'redraw 17.7 ms | energy=backward | b..., <tuple>, 0.45)
++  10.1698s │  │  │  │  ◀ _put 1.098 ms
++  10.1699s │  │  │  │  ▶ _put [LOW] call#15 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'seam #12 cost 762', <tuple>, 0.45)
++  10.1704s │  │  │  │  ◀ _put 0.452 ms
++  10.1704s │  │  │  │  ▶ _put [LOW] call#16 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'a/d +-1  z/c +-10  v overlay  m ener..., <tuple>, 0.4, <tuple>)
++  10.1716s │  │  │  │  ◀ _put 1.184 ms
++  10.1717s │  │  │  ◀ Viewer.draw_hud 4.357 ms
++  10.1717s │  │  │  ▶ _put [LOW] call#17 caller=Viewer.render args=(ndarray(340, 520, 3):uint8, '12 seam(s) painted [red]', <tuple>, 0.5)
++  10.1724s │  │  │  ◀ _put 0.605 ms
++  10.1736s │  │  ◀ Viewer.render 24.388 ms
++  10.1952s │  │  ▶ Viewer.on_trackbar [LOW] call#5 caller=Viewer.run args=(<Viewer>, 276)
++  10.1953s │  │  ◀ Viewer.on_trackbar 0.006 ms
++  10.1956s │  │  ▶ Viewer.render [HIGH] call#4 caller=Viewer.run args=(<Viewer>)
++  10.1956s │  │  │  ▶ SeamCarver.render_result [HIGH] call#4 caller=Viewer.render args=(<SeamCarver>, 16)
++  10.1957s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#3 caller=SeamCarver.render_result args=(<SeamCarver>, 16)
++  10.1957s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#9 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.1957s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.1957s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#10 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.1958s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.2042s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#11 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 536, 3):uint8)
++  10.2043s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.2048s │  │  │  │  ◀ SeamCarver.add_seams 9.083 ms
++  10.2048s │  │  │  ◀ SeamCarver.render_result 9.120 ms
++  10.2048s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#4 caller=Viewer.render args=(<SeamCarver>, 16, 1)
++  10.2061s │  │  │  ◀ SeamCarver.draw_overlay 1.325 ms
++  10.2062s │  │  │  ▶ Viewer.render_energy [LOW] call#4 caller=Viewer.render args=(<Viewer>, 16)
++  10.2066s │  │  │  │  ▶ _put [LOW] call#18 caller=Viewer.render_energy args=(ndarray(110, 520, 3):uint8, 'seam cost vs seam index (low = cheap..., <tuple>, 0.4)
++  10.2079s │  │  │  │  ◀ _put 1.243 ms
++  10.2087s │  │  │  ◀ Viewer.render_energy 2.488 ms
++  10.2094s │  │  │  ▶ Viewer.draw_hud [LOW] call#4 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 16, <tuple>, 13.146599999345199)
++  10.2096s │  │  │  │  ▶ _put [LOW] call#19 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'ADD 16 seam(s)   size 536x340  (orig..., <tuple>, 0.5)
++  10.2115s │  │  │  │  ◀ _put 1.766 ms
++  10.2115s │  │  │  │  ▶ _put [LOW] call#20 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'redraw 13.1 ms | energy=backward | b..., <tuple>, 0.45)
++  10.2129s │  │  │  │  ◀ _put 1.220 ms
++  10.2129s │  │  │  │  ▶ _put [LOW] call#21 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'seam #16 cost 775', <tuple>, 0.45)
++  10.2134s │  │  │  │  ◀ _put 0.482 ms
++  10.2135s │  │  │  │  ▶ _put [LOW] call#22 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'a/d +-1  z/c +-10  v overlay  m ener..., <tuple>, 0.4, <tuple>)
++  10.2148s │  │  │  │  ◀ _put 1.312 ms
++  10.2148s │  │  │  ◀ Viewer.draw_hud 5.200 ms
++  10.2148s │  │  │  ▶ _put [LOW] call#23 caller=Viewer.render args=(ndarray(340, 520, 3):uint8, '16 seam(s) painted [red]', <tuple>, 0.5)
++  10.2156s │  │  │  ◀ _put 0.721 ms
++  10.2174s │  │  ◀ Viewer.render 21.737 ms
++  10.3368s │  │  ▶ Viewer.on_trackbar [LOW] call#6 caller=Viewer.run args=(<Viewer>, 279)
++  10.3370s │  │  ◀ Viewer.on_trackbar 0.008 ms
++  10.3379s │  │  ▶ Viewer.render [HIGH] call#5 caller=Viewer.run args=(<Viewer>)
++  10.3380s │  │  │  ▶ SeamCarver.render_result [HIGH] call#5 caller=Viewer.render args=(<SeamCarver>, 19)
++  10.3380s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#4 caller=SeamCarver.render_result args=(<SeamCarver>, 19)
++  10.3381s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#12 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.3382s │  │  │  │  │  ◀ SeamCarver._w 0.002 ms
++  10.3382s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#13 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.3383s │  │  │  │  │  ◀ SeamCarver._w 0.002 ms
++  10.3586s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#14 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 539, 3):uint8)
++  10.3588s │  │  │  │  │  ◀ SeamCarver._w 0.003 ms
++  10.3595s │  │  │  │  ◀ SeamCarver.add_seams 21.401 ms
++  10.3595s │  │  │  ◀ SeamCarver.render_result 21.480 ms
++  10.3596s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#5 caller=Viewer.render args=(<SeamCarver>, 19, 1)
++  10.3621s │  │  │  ◀ SeamCarver.draw_overlay 2.495 ms
++  10.3621s │  │  │  ▶ Viewer.render_energy [LOW] call#5 caller=Viewer.render args=(<Viewer>, 19)
++  10.3628s │  │  │  │  ▶ _put [LOW] call#24 caller=Viewer.render_energy args=(ndarray(110, 520, 3):uint8, 'seam cost vs seam index (low = cheap..., <tuple>, 0.4)
++  10.3643s │  │  │  │  ◀ _put 1.381 ms
++  10.3646s │  │  │  ◀ Viewer.render_energy 2.376 ms
++  10.3647s │  │  │  ▶ Viewer.draw_hud [LOW] call#5 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 19, <tuple>, 26.590599999508413)
++  10.3648s │  │  │  │  ▶ _put [LOW] call#25 caller=Viewer.draw_hud args=(ndarray(340, 780, 3):uint8, 'ADD 19 seam(s)   size 539x340  (orig..., <tuple>, 0.5)
++  10.3659s │  │  │  │  ◀ _put 1.056 ms
++  10.3659s │  │  │  │  … _put: further calls are counted but not logged line-by-line
++  10.3684s │  │  │  ◀ Viewer.draw_hud 3.624 ms
++  10.3695s │  │  ◀ Viewer.render 31.543 ms
++  10.3702s │  │  ▶ Viewer.on_trackbar [LOW] call#7 caller=Viewer.run args=(<Viewer>, 283)
++  10.3703s │  │  ◀ Viewer.on_trackbar 0.003 ms
++  10.4004s │  │  ▶ Viewer.on_trackbar [LOW] call#8 caller=Viewer.run args=(<Viewer>, 287)
++  10.4008s │  │  ◀ Viewer.on_trackbar 0.038 ms
++  10.4016s │  │  ▶ Viewer.render [HIGH] call#6 caller=Viewer.run args=(<Viewer>)
++  10.4017s │  │  │  ▶ SeamCarver.render_result [HIGH] call#6 caller=Viewer.render args=(<SeamCarver>, 27)
++  10.4018s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#5 caller=SeamCarver.render_result args=(<SeamCarver>, 27)
++  10.4018s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#15 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.4019s │  │  │  │  │  ◀ SeamCarver._w 0.002 ms
++  10.4019s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#16 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.4020s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.4121s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#17 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 547, 3):uint8)
++  10.4122s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.4126s │  │  │  │  ◀ SeamCarver.add_seams 10.771 ms
++  10.4126s │  │  │  ◀ SeamCarver.render_result 10.822 ms
++  10.4126s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#6 caller=Viewer.render args=(<SeamCarver>, 27, 1)
++  10.4140s │  │  │  ◀ SeamCarver.draw_overlay 1.385 ms
++  10.4140s │  │  │  ▶ Viewer.render_energy [LOW] call#6 caller=Viewer.render args=(<Viewer>, 27)
++  10.4159s │  │  │  ◀ Viewer.render_energy 1.796 ms
++  10.4163s │  │  │  ▶ Viewer.draw_hud [LOW] call#6 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 27, <tuple>, 14.190200000484765)
++  10.4187s │  │  │  ◀ Viewer.draw_hud 2.204 ms
++  10.4199s │  │  ◀ Viewer.render 18.126 ms
++  10.4206s │  │  ▶ Viewer.on_trackbar [LOW] call#9 caller=Viewer.run args=(<Viewer>, 290)
++  10.4207s │  │  ◀ Viewer.on_trackbar 0.003 ms
++  10.4306s │  │  ▶ Viewer.on_trackbar [LOW] call#10 caller=Viewer.run args=(<Viewer>, 294)
++  10.4307s │  │  ◀ Viewer.on_trackbar 0.007 ms
++  10.4469s │  │  ▶ Viewer.on_trackbar [LOW] call#11 caller=Viewer.run args=(<Viewer>, 297)
++  10.4470s │  │  ◀ Viewer.on_trackbar 0.006 ms
++  10.4475s │  │  ▶ Viewer.render [HIGH] call#7 caller=Viewer.run args=(<Viewer>)
++  10.4476s │  │  │  ▶ SeamCarver.render_result [HIGH] call#7 caller=Viewer.render args=(<SeamCarver>, 37)
++  10.4476s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#6 caller=SeamCarver.render_result args=(<SeamCarver>, 37)
++  10.4476s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#18 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.4477s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.4477s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#19 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.4477s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.4552s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#20 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 557, 3):uint8)
++  10.4553s │  │  │  │  │  ◀ SeamCarver._w 0.002 ms
++  10.4556s │  │  │  │  ◀ SeamCarver.add_seams 8.002 ms
++  10.4556s │  │  │  ◀ SeamCarver.render_result 8.037 ms
++  10.4556s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#7 caller=Viewer.render args=(<SeamCarver>, 37, 1)
++  10.4572s │  │  │  ◀ SeamCarver.draw_overlay 1.522 ms
++  10.4572s │  │  │  ▶ Viewer.render_energy [LOW] call#7 caller=Viewer.render args=(<Viewer>, 37)
++  10.4584s │  │  │  ◀ Viewer.render_energy 1.185 ms
++  10.4586s │  │  │  ▶ Viewer.draw_hud [LOW] call#7 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 37, <tuple>, 10.89609999962704)
++  10.4609s │  │  │  ◀ Viewer.draw_hud 2.232 ms
++  10.4621s │  │  ◀ Viewer.render 14.574 ms
++  10.4778s │  │  ▶ Viewer.on_trackbar [LOW] call#12 caller=Viewer.run args=(<Viewer>, 301)
++  10.4779s │  │  ◀ Viewer.on_trackbar 0.006 ms
++  10.4787s │  │  ▶ Viewer.on_trackbar [LOW] call#13 caller=Viewer.run args=(<Viewer>, 304)
++  10.4788s │  │  ◀ Viewer.on_trackbar 0.002 ms
++  10.4924s │  │  ▶ Viewer.render [HIGH] call#8 caller=Viewer.run args=(<Viewer>)
++  10.4926s │  │  │  ▶ SeamCarver.render_result [HIGH] call#8 caller=Viewer.render args=(<SeamCarver>, 44)
++  10.4926s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#7 caller=SeamCarver.render_result args=(<SeamCarver>, 44)
++  10.4926s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#21 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.4927s │  │  │  │  │  ◀ SeamCarver._w 0.002 ms
++  10.4927s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#22 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.4928s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.5029s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#23 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 564, 3):uint8)
++  10.5030s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.5034s │  │  │  │  ◀ SeamCarver.add_seams 10.784 ms
++  10.5034s │  │  │  ◀ SeamCarver.render_result 10.835 ms
++  10.5034s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#8 caller=Viewer.render args=(<SeamCarver>, 44, 1)
++  10.5048s │  │  │  ◀ SeamCarver.draw_overlay 1.356 ms
++  10.5049s │  │  │  ▶ Viewer.render_energy [LOW] call#8 caller=Viewer.render args=(<Viewer>, 44)
++  10.5061s │  │  │  ◀ Viewer.render_energy 1.132 ms
++  10.5063s │  │  │  ▶ Viewer.draw_hud [LOW] call#8 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 44, <tuple>, 13.527000000067346)
++  10.5091s │  │  │  ◀ Viewer.draw_hud 2.690 ms
++  10.5103s │  │  ◀ Viewer.render 17.748 ms
++  10.5401s │  │  ▶ Viewer.on_trackbar [LOW] call#14 caller=Viewer.run args=(<Viewer>, 308)
++  10.5402s │  │  ◀ Viewer.on_trackbar 0.007 ms
++  10.5409s │  │  ▶ Viewer.render [HIGH] call#9 caller=Viewer.run args=(<Viewer>)
++  10.5409s │  │  │  ▶ SeamCarver.render_result [HIGH] call#9 caller=Viewer.render args=(<SeamCarver>, 48)
++  10.5409s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#8 caller=SeamCarver.render_result args=(<SeamCarver>, 48)
++  10.5410s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#24 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520, 3):uint8)
++  10.5410s │  │  │  │  │  ◀ SeamCarver._w 0.002 ms
++  10.5411s │  │  │  │  │  ▶ SeamCarver._w [LOW] call#25 caller=SeamCarver.add_seams args=(<SeamCarver>, ndarray(340, 520):int32)
++  10.5411s │  │  │  │  │  ◀ SeamCarver._w 0.001 ms
++  10.5560s │  │  │  │  │  … SeamCarver._w: further calls are counted but not logged line-by-line
++  10.5567s │  │  │  │  ◀ SeamCarver.add_seams 15.699 ms
++  10.5567s │  │  │  ◀ SeamCarver.render_result 15.766 ms
++  10.5567s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#9 caller=Viewer.render args=(<SeamCarver>, 48, 1)
++  10.5580s │  │  │  ◀ SeamCarver.draw_overlay 1.234 ms
++  10.5580s │  │  │  ▶ Viewer.render_energy [LOW] call#9 caller=Viewer.render args=(<Viewer>, 48)
++  10.5592s │  │  │  ◀ Viewer.render_energy 1.160 ms
++  10.5593s │  │  │  ▶ Viewer.draw_hud [LOW] call#9 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 48, <tuple>, 18.30919999974867)
++  10.5617s │  │  │  ◀ Viewer.draw_hud 2.305 ms
++  10.5629s │  │  ◀ Viewer.render 21.942 ms
++  10.5636s │  │  ▶ Viewer.on_trackbar [LOW] call#15 caller=Viewer.run args=(<Viewer>, 311)
++  10.5637s │  │  ◀ Viewer.on_trackbar 0.008 ms
++  10.5862s │  │  ▶ Viewer.on_trackbar [LOW] call#16 caller=Viewer.run args=(<Viewer>, 315)
++  10.5863s │  │  ◀ Viewer.on_trackbar 0.004 ms
++  10.5866s │  │  ▶ Viewer.render [HIGH] call#10 caller=Viewer.run args=(<Viewer>)
++  10.5866s │  │  │  ▶ SeamCarver.render_result [HIGH] call#10 caller=Viewer.render args=(<SeamCarver>, 55)
++  10.5867s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#9 caller=SeamCarver.render_result args=(<SeamCarver>, 55)
++  10.5941s │  │  │  │  ◀ SeamCarver.add_seams 7.395 ms
++  10.5941s │  │  │  ◀ SeamCarver.render_result 7.466 ms
++  10.5941s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#10 caller=Viewer.render args=(<SeamCarver>, 55, 1)
++  10.5957s │  │  │  ◀ SeamCarver.draw_overlay 1.500 ms
++  10.5957s │  │  │  ▶ Viewer.render_energy [LOW] call#10 caller=Viewer.render args=(<Viewer>, 55)
++  10.5972s │  │  │  ◀ Viewer.render_energy 1.446 ms
++  10.5974s │  │  │  ▶ Viewer.draw_hud [LOW] call#10 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 55, <tuple>, 10.55869999981951)
++  10.6000s │  │  │  ◀ Viewer.draw_hud 2.480 ms
++  10.6017s │  │  ◀ Viewer.render 15.071 ms
++  10.6026s │  │  ▶ Viewer.on_trackbar [LOW] call#17 caller=Viewer.run args=(<Viewer>, 318)
++  10.6026s │  │  ◀ Viewer.on_trackbar 0.004 ms
++  10.6315s │  │  ▶ Viewer.render [HIGH] call#11 caller=Viewer.run args=(<Viewer>)
++  10.6317s │  │  │  ▶ SeamCarver.render_result [HIGH] call#11 caller=Viewer.render args=(<SeamCarver>, 58)
++  10.6318s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#10 caller=SeamCarver.render_result args=(<SeamCarver>, 58)
++  10.6503s │  │  │  │  ◀ SeamCarver.add_seams 18.493 ms
++  10.6504s │  │  │  ◀ SeamCarver.render_result 18.615 ms
++  10.6504s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#11 caller=Viewer.render args=(<SeamCarver>, 58, 1)
++  10.6517s │  │  │  ◀ SeamCarver.draw_overlay 1.294 ms
++  10.6517s │  │  │  ▶ Viewer.render_energy [LOW] call#11 caller=Viewer.render args=(<Viewer>, 58)
++  10.6527s │  │  │  ◀ Viewer.render_energy 1.004 ms
++  10.6529s │  │  │  ▶ Viewer.draw_hud [LOW] call#11 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 58, <tuple>, 21.103199999743083)
++  10.6553s │  │  │  ◀ Viewer.draw_hud 2.262 ms
++  10.6565s │  │  ◀ Viewer.render 24.856 ms
++  10.6794s │  │  ▶ Viewer.on_trackbar [LOW] call#18 caller=Viewer.run args=(<Viewer>, 322)
++  10.6795s │  │  ◀ Viewer.on_trackbar 0.007 ms
++  10.6801s │  │  ▶ Viewer.render [HIGH] call#12 caller=Viewer.run args=(<Viewer>)
++  10.6802s │  │  │  ▶ SeamCarver.render_result [HIGH] call#12 caller=Viewer.render args=(<SeamCarver>, 62)
++  10.6802s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#11 caller=SeamCarver.render_result args=(<SeamCarver>, 62)
++  10.6950s │  │  │  │  ◀ SeamCarver.add_seams 14.704 ms
++  10.6950s │  │  │  ◀ SeamCarver.render_result 14.805 ms
++  10.6951s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#12 caller=Viewer.render args=(<SeamCarver>, 62, 1)
++  10.6967s │  │  │  ◀ SeamCarver.draw_overlay 1.573 ms
++  10.6967s │  │  │  ▶ Viewer.render_energy [LOW] call#12 caller=Viewer.render args=(<Viewer>, 62)
++  10.6978s │  │  │  ◀ Viewer.render_energy 1.064 ms
++  10.6980s │  │  │  ▶ Viewer.draw_hud [LOW] call#12 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 62, <tuple>, 17.604100000426115)
++  10.7004s │  │  │  ◀ Viewer.draw_hud 2.292 ms
++  10.7015s │  │  ◀ Viewer.render 21.345 ms
++  10.7024s │  │  ▶ Viewer.on_trackbar [LOW] call#19 caller=Viewer.run args=(<Viewer>, 325)
++  10.7024s │  │  ◀ Viewer.on_trackbar 0.003 ms
++  10.7285s │  │  ▶ Viewer.on_trackbar [LOW] call#20 caller=Viewer.run args=(<Viewer>, 333)
++  10.7286s │  │  ◀ Viewer.on_trackbar 0.008 ms
++  10.7294s │  │  ▶ Viewer.render [HIGH] call#13 caller=Viewer.run args=(<Viewer>)
++  10.7295s │  │  │  ▶ SeamCarver.render_result [HIGH] call#13 caller=Viewer.render args=(<SeamCarver>, 73)
++  10.7296s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#12 caller=SeamCarver.render_result args=(<SeamCarver>, 73)
++  10.7382s │  │  │  │  ◀ SeamCarver.add_seams 8.601 ms
++  10.7383s │  │  │  ◀ SeamCarver.render_result 8.693 ms
++  10.7383s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#13 caller=Viewer.render args=(<SeamCarver>, 73, 1)
++  10.7401s │  │  │  ◀ SeamCarver.draw_overlay 1.776 ms
++  10.7401s │  │  │  ▶ Viewer.render_energy [LOW] call#13 caller=Viewer.render args=(<Viewer>, 73)
++  10.7415s │  │  │  ◀ Viewer.render_energy 1.348 ms
++  10.7417s │  │  │  ▶ Viewer.draw_hud [LOW] call#13 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 73, <tuple>, 12.056600000505568)
++  10.7441s │  │  │  ◀ Viewer.draw_hud 2.258 ms
++  10.7452s │  │  ◀ Viewer.render 15.641 ms
++  10.7573s │  │  ▶ Viewer.on_trackbar [LOW] call#21 caller=Viewer.run args=(<Viewer>, 336)
++  10.7574s │  │  ◀ Viewer.on_trackbar 0.004 ms
++  10.7730s │  │  ▶ Viewer.render [HIGH] call#14 caller=Viewer.run args=(<Viewer>)
++  10.7732s │  │  │  ▶ SeamCarver.render_result [HIGH] call#14 caller=Viewer.render args=(<SeamCarver>, 76)
++  10.7733s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#13 caller=SeamCarver.render_result args=(<SeamCarver>, 76)
++  10.7867s │  │  │  │  ◀ SeamCarver.add_seams 13.420 ms
++  10.7868s │  │  │  ◀ SeamCarver.render_result 13.523 ms
++  10.7868s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#14 caller=Viewer.render args=(<SeamCarver>, 76, 1)
++  10.7884s │  │  │  ◀ SeamCarver.draw_overlay 1.594 ms
++  10.7884s │  │  │  ▶ Viewer.render_energy [LOW] call#14 caller=Viewer.render args=(<Viewer>, 76)
++  10.7897s │  │  │  ◀ Viewer.render_energy 1.185 ms
++  10.7898s │  │  │  ▶ Viewer.draw_hud [LOW] call#14 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 76, <tuple>, 16.502399999808404)
++  10.7921s │  │  │  ◀ Viewer.draw_hud 2.254 ms
++  10.7932s │  │  ◀ Viewer.render 20.015 ms
++  10.7940s │  │  ▶ Viewer.on_trackbar [LOW] call#22 caller=Viewer.run args=(<Viewer>, 343)
++  10.7941s │  │  ◀ Viewer.on_trackbar 0.003 ms
++  10.8205s │  │  ▶ Viewer.on_trackbar [LOW] call#23 caller=Viewer.run args=(<Viewer>, 347)
++  10.8206s │  │  ◀ Viewer.on_trackbar 0.004 ms
++  10.8210s │  │  ▶ Viewer.render [HIGH] call#15 caller=Viewer.run args=(<Viewer>)
++  10.8210s │  │  │  ▶ SeamCarver.render_result [HIGH] call#15 caller=Viewer.render args=(<SeamCarver>, 87)
++  10.8210s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#14 caller=SeamCarver.render_result args=(<SeamCarver>, 87)
++  10.8289s │  │  │  │  ◀ SeamCarver.add_seams 7.841 ms
++  10.8289s │  │  │  ◀ SeamCarver.render_result 7.901 ms
++  10.8290s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#15 caller=Viewer.render args=(<SeamCarver>, 87, 1)
++  10.8305s │  │  │  ◀ SeamCarver.draw_overlay 1.499 ms
++  10.8305s │  │  │  ▶ Viewer.render_energy [LOW] call#15 caller=Viewer.render args=(<Viewer>, 87)
++  10.8318s │  │  │  ◀ Viewer.render_energy 1.216 ms
++  10.8321s │  │  │  ▶ Viewer.draw_hud [LOW] call#15 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 87, <tuple>, 10.781399999359564)
++  10.8345s │  │  │  ◀ Viewer.draw_hud 2.359 ms
++  10.8363s │  │  ◀ Viewer.render 15.282 ms
++  11.5068s │  │  ▶ Viewer.on_trackbar [LOW] call#24 caller=Viewer.run args=(<Viewer>, 350)
++  11.5069s │  │  ◀ Viewer.on_trackbar 0.005 ms
++  11.5225s │  │  ▶ Viewer.render [HIGH] call#16 caller=Viewer.run args=(<Viewer>)
++  11.5227s │  │  │  ▶ SeamCarver.render_result [HIGH] call#16 caller=Viewer.render args=(<SeamCarver>, 90)
++  11.5227s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#15 caller=SeamCarver.render_result args=(<SeamCarver>, 90)
++  11.5309s │  │  │  │  ◀ SeamCarver.add_seams 8.160 ms
++  11.5310s │  │  │  ◀ SeamCarver.render_result 8.354 ms
++  11.5311s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#16 caller=Viewer.render args=(<SeamCarver>, 90, 1)
++  11.5326s │  │  │  ◀ SeamCarver.draw_overlay 1.517 ms
++  11.5327s │  │  │  ▶ Viewer.render_energy [LOW] call#16 caller=Viewer.render args=(<Viewer>, 90)
++  11.5337s │  │  │  ◀ Viewer.render_energy 1.032 ms
++  11.5338s │  │  │  ▶ Viewer.draw_hud [LOW] call#16 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 90, <tuple>, 11.094800000137184)
++  11.5362s │  │  │  ◀ Viewer.draw_hud 2.322 ms
++  11.5374s │  │  ◀ Viewer.render 14.737 ms
++  11.6640s │  │  ▶ Viewer.on_trackbar [LOW] call#25 caller=Viewer.run args=(<Viewer>, 354)
++  11.6642s │  │  ◀ Viewer.on_trackbar 0.009 ms
++  11.6652s │  │  ▶ Viewer.render [HIGH] call#17 caller=Viewer.run args=(<Viewer>)
++  11.6653s │  │  │  ▶ SeamCarver.render_result [HIGH] call#17 caller=Viewer.render args=(<SeamCarver>, 94)
++  11.6654s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#16 caller=SeamCarver.render_result args=(<SeamCarver>, 94)
++  11.6836s │  │  │  │  ◀ SeamCarver.add_seams 18.174 ms
++  11.6837s │  │  │  ◀ SeamCarver.render_result 18.288 ms
++  11.6837s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#17 caller=Viewer.render args=(<SeamCarver>, 94, 1)
++  11.6854s │  │  │  ◀ SeamCarver.draw_overlay 1.688 ms
++  11.6855s │  │  │  ▶ Viewer.render_energy [LOW] call#17 caller=Viewer.render args=(<Viewer>, 94)
++  11.6865s │  │  │  ◀ Viewer.render_energy 1.005 ms
++  11.6866s │  │  │  ▶ Viewer.draw_hud [LOW] call#17 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 94, <tuple>, 21.218400000179827)
++  11.6889s │  │  │  ◀ Viewer.draw_hud 2.210 ms
++  11.6900s │  │  ◀ Viewer.render 24.662 ms
++  11.6906s │  │  … Viewer.on_trackbar: further calls are counted but not logged line-by-line
++  11.7280s │  │  ▶ Viewer.render [HIGH] call#18 caller=Viewer.run args=(<Viewer>)
++  11.7281s │  │  │  ▶ SeamCarver.render_result [HIGH] call#18 caller=Viewer.render args=(<SeamCarver>, 104)
++  11.7281s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#17 caller=SeamCarver.render_result args=(<SeamCarver>, 104)
++  11.7359s │  │  │  │  ◀ SeamCarver.add_seams 7.816 ms
++  11.7361s │  │  │  ◀ SeamCarver.render_result 7.966 ms
++  11.7361s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#18 caller=Viewer.render args=(<SeamCarver>, 104, 1)
++  11.7376s │  │  │  ◀ SeamCarver.draw_overlay 1.531 ms
++  11.7377s │  │  │  ▶ Viewer.render_energy [LOW] call#18 caller=Viewer.render args=(<Viewer>, 104)
++  11.7387s │  │  │  ◀ Viewer.render_energy 0.955 ms
++  11.7388s │  │  │  ▶ Viewer.draw_hud [LOW] call#18 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 104, <tuple>, 10.589600000457722)
++  11.7412s │  │  │  ◀ Viewer.draw_hud 2.339 ms
++  11.7423s │  │  ◀ Viewer.render 14.206 ms
++  11.7721s │  │  ▶ Viewer.render [HIGH] call#19 caller=Viewer.run args=(<Viewer>)
++  11.7722s │  │  │  ▶ SeamCarver.render_result [HIGH] call#19 caller=Viewer.render args=(<SeamCarver>, 111)
++  11.7723s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#18 caller=SeamCarver.render_result args=(<SeamCarver>, 111)
++  11.7887s │  │  │  │  ◀ SeamCarver.add_seams 16.403 ms
++  11.7888s │  │  │  ◀ SeamCarver.render_result 16.503 ms
++  11.7888s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#19 caller=Viewer.render args=(<SeamCarver>, 111, 1)
++  11.7905s │  │  │  ◀ SeamCarver.draw_overlay 1.650 ms
++  11.7905s │  │  │  ▶ Viewer.render_energy [LOW] call#19 caller=Viewer.render args=(<Viewer>, 111)
++  11.7917s │  │  │  ◀ Viewer.render_energy 1.163 ms
++  11.7919s │  │  │  ▶ Viewer.draw_hud [LOW] call#19 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 111, <tuple>, 19.502799999827403)
++  11.7943s │  │  │  ◀ Viewer.draw_hud 2.271 ms
++  11.7955s │  │  ◀ Viewer.render 23.218 ms
++  11.8183s │  │  ▶ Viewer.render [HIGH] call#20 caller=Viewer.run args=(<Viewer>)
++  11.8184s │  │  │  ▶ SeamCarver.render_result [HIGH] call#20 caller=Viewer.render args=(<SeamCarver>, 115)
++  11.8185s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#19 caller=SeamCarver.render_result args=(<SeamCarver>, 115)
++  11.8292s │  │  │  │  ◀ SeamCarver.add_seams 10.653 ms
++  11.8292s │  │  │  ◀ SeamCarver.render_result 10.731 ms
++  11.8292s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#20 caller=Viewer.render args=(<SeamCarver>, 115, 1)
++  11.8307s │  │  │  ◀ SeamCarver.draw_overlay 1.500 ms
++  11.8308s │  │  │  ▶ Viewer.render_energy [LOW] call#20 caller=Viewer.render args=(<Viewer>, 115)
++  11.8318s │  │  │  ◀ Viewer.render_energy 0.976 ms
++  11.8319s │  │  │  ▶ Viewer.draw_hud [LOW] call#20 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 115, <tuple>, 13.390099999924132)
++  11.8345s │  │  │  ◀ Viewer.draw_hud 2.506 ms
++  11.8359s │  │  ◀ Viewer.render 17.425 ms
++  11.9285s │  │  ▶ Viewer.render [HIGH] call#21 caller=Viewer.run args=(<Viewer>)
++  11.9287s │  │  │  ▶ SeamCarver.render_result [HIGH] call#21 caller=Viewer.render args=(<SeamCarver>, 119)
++  11.9287s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#20 caller=SeamCarver.render_result args=(<SeamCarver>, 119)
++  11.9380s │  │  │  │  ◀ SeamCarver.add_seams 9.268 ms
++  11.9381s │  │  │  ◀ SeamCarver.render_result 9.410 ms
++  11.9381s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#21 caller=Viewer.render args=(<SeamCarver>, 119, 1)
++  11.9399s │  │  │  ◀ SeamCarver.draw_overlay 1.716 ms
++  11.9399s │  │  │  ▶ Viewer.render_energy [LOW] call#21 caller=Viewer.render args=(<Viewer>, 119)
++  11.9411s │  │  │  ◀ Viewer.render_energy 1.112 ms
++  11.9413s │  │  │  ▶ Viewer.draw_hud [LOW] call#21 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 119, <tuple>, 12.423400000443507)
++  11.9436s │  │  │  ◀ Viewer.draw_hud 2.279 ms
++  11.9453s │  │  ◀ Viewer.render 16.593 ms
++  11.9765s │  │  ▶ Viewer.render [HIGH] call#22 caller=Viewer.run args=(<Viewer>)
++  11.9767s │  │  │  ▶ SeamCarver.render_result [HIGH] call#22 caller=Viewer.render args=(<SeamCarver>, 126)
++  11.9767s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#21 caller=SeamCarver.render_result args=(<SeamCarver>, 126)
++  11.9851s │  │  │  │  ◀ SeamCarver.add_seams 8.383 ms
++  11.9852s │  │  │  ◀ SeamCarver.render_result 8.494 ms
++  11.9852s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#22 caller=Viewer.render args=(<SeamCarver>, 126, 1)
++  11.9870s │  │  │  ◀ SeamCarver.draw_overlay 1.762 ms
++  11.9871s │  │  │  ▶ Viewer.render_energy [LOW] call#22 caller=Viewer.render args=(<Viewer>, 126)
++  11.9881s │  │  │  ◀ Viewer.render_energy 0.982 ms
++  11.9882s │  │  │  ▶ Viewer.draw_hud [LOW] call#22 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 126, <tuple>, 11.417000000619737)
++  11.9904s │  │  │  ◀ Viewer.draw_hud 2.208 ms
++  11.9918s │  │  ◀ Viewer.render 15.118 ms
++  12.0224s │  │  ▶ Viewer.render [HIGH] call#23 caller=Viewer.run args=(<Viewer>)
++  12.0225s │  │  │  ▶ SeamCarver.render_result [HIGH] call#23 caller=Viewer.render args=(<SeamCarver>, 129)
++  12.0225s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#22 caller=SeamCarver.render_result args=(<SeamCarver>, 129)
++  12.0311s │  │  │  │  ◀ SeamCarver.add_seams 8.561 ms
++  12.0312s │  │  │  ◀ SeamCarver.render_result 8.651 ms
++  12.0312s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#23 caller=Viewer.render args=(<SeamCarver>, 129, 1)
++  12.0329s │  │  │  ◀ SeamCarver.draw_overlay 1.664 ms
++  12.0329s │  │  │  ▶ Viewer.render_energy [LOW] call#23 caller=Viewer.render args=(<Viewer>, 129)
++  12.0340s │  │  │  ◀ Viewer.render_energy 1.022 ms
++  12.0341s │  │  │  ▶ Viewer.draw_hud [LOW] call#23 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 129, <tuple>, 11.489200000141864)
++  12.0364s │  │  │  ◀ Viewer.draw_hud 2.252 ms
++  12.0379s │  │  ◀ Viewer.render 15.359 ms
++  12.1625s │  │  ▶ Viewer.render [HIGH] call#24 caller=Viewer.run args=(<Viewer>)
++  12.1627s │  │  │  ▶ SeamCarver.render_result [HIGH] call#24 caller=Viewer.render args=(<SeamCarver>, 133)
++  12.1628s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#23 caller=SeamCarver.render_result args=(<SeamCarver>, 133)
++  12.1816s │  │  │  │  ◀ SeamCarver.add_seams 18.743 ms
++  12.1817s │  │  │  ◀ SeamCarver.render_result 18.929 ms
++  12.1817s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#24 caller=Viewer.render args=(<SeamCarver>, 133, 1)
++  12.1837s │  │  │  ◀ SeamCarver.draw_overlay 1.911 ms
++  12.1837s │  │  │  ▶ Viewer.render_energy [LOW] call#24 caller=Viewer.render args=(<Viewer>, 133)
++  12.1847s │  │  │  ◀ Viewer.render_energy 0.995 ms
++  12.1849s │  │  │  ▶ Viewer.draw_hud [LOW] call#24 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 133, <tuple>, 22.05210000010993)
++  12.1871s │  │  │  ◀ Viewer.draw_hud 2.205 ms
++  12.1883s │  │  ◀ Viewer.render 25.667 ms
++  12.2085s │  │  ▶ Viewer.render [HIGH] call#25 caller=Viewer.run args=(<Viewer>)
++  12.2087s │  │  │  ▶ SeamCarver.render_result [HIGH] call#25 caller=Viewer.render args=(<SeamCarver>, 136)
++  12.2087s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#24 caller=SeamCarver.render_result args=(<SeamCarver>, 136)
++  12.2233s │  │  │  │  ◀ SeamCarver.add_seams 14.489 ms
++  12.2234s │  │  │  ◀ SeamCarver.render_result 14.686 ms
++  12.2234s │  │  │  ▶ SeamCarver.draw_overlay [MEDIUM] call#25 caller=Viewer.render args=(<SeamCarver>, 136, 1)
++  12.2254s │  │  │  ◀ SeamCarver.draw_overlay 1.951 ms
++  12.2255s │  │  │  ▶ Viewer.render_energy [LOW] call#25 caller=Viewer.render args=(<Viewer>, 136)
++  12.2265s │  │  │  ◀ Viewer.render_energy 1.013 ms
++  12.2266s │  │  │  ▶ Viewer.draw_hud [LOW] call#25 caller=Viewer.render args=(<Viewer>, ndarray(340, 780, 3):uint8, 136, <tuple>, 17.8581000000122)
++  12.2292s │  │  │  ◀ Viewer.draw_hud 2.489 ms
++  12.2303s │  │  ◀ Viewer.render 21.666 ms
++  12.8832s │  │  … Viewer.render: further calls are counted but not logged line-by-line
++  12.8834s │  │  │  … SeamCarver.render_result: further calls are counted but not logged line-by-line
++  12.8834s │  │  │  │  ▶ SeamCarver.add_seams [HIGH] call#25 caller=SeamCarver.render_result args=(<SeamCarver>, 143)
++  12.8921s │  │  │  │  ◀ SeamCarver.add_seams 8.616 ms
++  12.8921s │  │  │  … SeamCarver.draw_overlay: further calls are counted but not logged line-by-line
++  12.8942s │  │  │  … Viewer.render_energy: further calls are counted but not logged line-by-line
++  12.8954s │  │  │  … Viewer.draw_hud: further calls are counted but not logged line-by-line
++  13.2966s │  │  │  │  … SeamCarver.add_seams: further calls are counted but not logged line-by-line
++  14.0773s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#1 caller=SeamCarver.render_result args=(<SeamCarver>, 9)
++  14.0847s │  │  │  │  ◀ SeamCarver.remove_seams 7.323 ms
++  14.1221s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#2 caller=SeamCarver.render_result args=(<SeamCarver>, 12)
++  14.1283s │  │  │  │  ◀ SeamCarver.remove_seams 6.041 ms
++  14.1694s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#3 caller=SeamCarver.render_result args=(<SeamCarver>, 16)
++  14.1781s │  │  │  │  ◀ SeamCarver.remove_seams 8.537 ms
++  14.2157s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#4 caller=SeamCarver.render_result args=(<SeamCarver>, 19)
++  14.2239s │  │  │  │  ◀ SeamCarver.remove_seams 8.019 ms
++  14.2631s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#5 caller=SeamCarver.render_result args=(<SeamCarver>, 23)
++  14.2715s │  │  │  │  ◀ SeamCarver.remove_seams 8.188 ms
++  14.3097s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#6 caller=SeamCarver.render_result args=(<SeamCarver>, 30)
++  14.3185s │  │  │  │  ◀ SeamCarver.remove_seams 8.718 ms
++  14.3567s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#7 caller=SeamCarver.render_result args=(<SeamCarver>, 37)
++  14.3654s │  │  │  │  ◀ SeamCarver.remove_seams 8.542 ms
++  14.9968s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#8 caller=SeamCarver.render_result args=(<SeamCarver>, 41)
++  15.0007s │  │  │  │  ◀ SeamCarver.remove_seams 3.770 ms
++  15.0271s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#9 caller=SeamCarver.render_result args=(<SeamCarver>, 44)
++  15.0301s │  │  │  │  ◀ SeamCarver.remove_seams 2.882 ms
++  15.0590s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#10 caller=SeamCarver.render_result args=(<SeamCarver>, 55)
++  15.0619s │  │  │  │  ◀ SeamCarver.remove_seams 2.830 ms
++  15.0898s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#11 caller=SeamCarver.render_result args=(<SeamCarver>, 58)
++  15.0931s │  │  │  │  ◀ SeamCarver.remove_seams 3.184 ms
++  15.1209s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#12 caller=SeamCarver.render_result args=(<SeamCarver>, 65)
++  15.1236s │  │  │  │  ◀ SeamCarver.remove_seams 2.621 ms
++  15.1832s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#13 caller=SeamCarver.render_result args=(<SeamCarver>, 69)
++  15.1868s │  │  │  │  ◀ SeamCarver.remove_seams 3.438 ms
++  15.2167s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#14 caller=SeamCarver.render_result args=(<SeamCarver>, 76)
++  15.2194s │  │  │  │  ◀ SeamCarver.remove_seams 2.676 ms
++  15.2473s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#15 caller=SeamCarver.render_result args=(<SeamCarver>, 87)
++  15.2507s │  │  │  │  ◀ SeamCarver.remove_seams 3.336 ms
++  15.2905s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#16 caller=SeamCarver.render_result args=(<SeamCarver>, 97)
++  15.2932s │  │  │  │  ◀ SeamCarver.remove_seams 2.580 ms
++  15.3227s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#17 caller=SeamCarver.render_result args=(<SeamCarver>, 101)
++  15.3261s │  │  │  │  ◀ SeamCarver.remove_seams 3.310 ms
++  15.3548s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#18 caller=SeamCarver.render_result args=(<SeamCarver>, 104)
++  15.3575s │  │  │  │  ◀ SeamCarver.remove_seams 2.590 ms
++  15.4170s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#19 caller=SeamCarver.render_result args=(<SeamCarver>, 108)
++  15.4196s │  │  │  │  ◀ SeamCarver.remove_seams 2.563 ms
++  15.4470s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#20 caller=SeamCarver.render_result args=(<SeamCarver>, 111)
++  15.4502s │  │  │  │  ◀ SeamCarver.remove_seams 3.153 ms
++  15.4796s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#21 caller=SeamCarver.render_result args=(<SeamCarver>, 126)
++  15.4826s │  │  │  │  ◀ SeamCarver.remove_seams 2.937 ms
++  15.5425s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#22 caller=SeamCarver.render_result args=(<SeamCarver>, 129)
++  15.5452s │  │  │  │  ◀ SeamCarver.remove_seams 2.609 ms
++  15.6376s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#23 caller=SeamCarver.render_result args=(<SeamCarver>, 140)
++  15.6403s │  │  │  │  ◀ SeamCarver.remove_seams 2.580 ms
++  15.6685s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#24 caller=SeamCarver.render_result args=(<SeamCarver>, 143)
++  15.6715s │  │  │  │  ◀ SeamCarver.remove_seams 2.920 ms
++  15.7000s │  │  │  │  ▶ SeamCarver.remove_seams [HIGH] call#25 caller=SeamCarver.render_result args=(<SeamCarver>, 147)
++  15.7030s │  │  │  │  ◀ SeamCarver.remove_seams 2.819 ms
++  15.7457s │  │  │  │  … SeamCarver.remove_seams: further calls are counted but not logged line-by-line
++ 136.4310s │  ◀ Viewer.run 133040.726 ms
++ 136.4311s ◀ main 136430.845 ms
+
+====================================================================================================
+ FUNCTION CALL TREE (blueprint)   [importance] xcalls  inclusive-time
+====================================================================================================
+<root>
+└── main [CRITICAL] x1  136430.84 ms
+    ├── parse_args [LOW] x1  4.28 ms
+    ├── load_image [MEDIUM] x1  19.28 ms
+    │   └── make_demo_image [MEDIUM] x1  19.19 ms
+    ├── SeamCarver.__init__ [MEDIUM] x1  31.45 ms
+    │   └── load_cpp_backend [HIGH] x1  23.37 ms
+    │       └── compile_cpp_kernel [MEDIUM] x1  23.34 ms
+    ├── SeamCarver.compute_seams [CRITICAL] x1  3212.97 ms
+    │   ├── SeamCarver._w [LOW] x2  0.00 ms
+    │   └── numpy_order [CRITICAL] x1  3205.44 ms
+    │       └── find_seam_numpy [CRITICAL] x260  3037.33 ms
+    │           └── energy_backward [HIGH] x260  550.55 ms
+    ├── Viewer.__init__ [MEDIUM] x1  8.24 ms
+    │   └── SeamCarver.energy_image [LOW] x1  7.99 ms
+    │       └── energy_backward [HIGH] x1  1.67 ms
+    └── Viewer.run [HIGH] x1  133040.73 ms
+        ├── Viewer.on_trackbar [LOW] x2084  16.42 ms
+        └── Viewer.render [HIGH] x1073  16224.38 ms
+            ├── SeamCarver.render_result [HIGH] x1073  8609.75 ms
+            │   ├── SeamCarver.add_seams [HIGH] x556  6515.91 ms
+            │   │   └── SeamCarver._w [LOW] x1668  2.73 ms
+            │   └── SeamCarver.remove_seams [HIGH] x516  2071.46 ms
+            │       └── SeamCarver._w [LOW] x1548  2.42 ms
+            ├── SeamCarver.draw_overlay [MEDIUM] x1073  2031.12 ms
+            ├── Viewer.render_energy [LOW] x1073  1331.56 ms
+            │   └── _put [LOW] x1073  833.27 ms
+            ├── Viewer.draw_hud [LOW] x1073  2769.51 ms
+            │   └── _put [LOW] x4291  2732.49 ms
+            └── _put [LOW] x1073  424.21 ms
+
+====================================================================================================
+ FUNCTION REGISTRY (static blueprint, sorted by importance)
+====================================================================================================
+function                               import.     calls     total ms     avg ms  purpose
+cpp_order                              CRITICAL        0        0.000     0.0000  C++ backend: compute removal order of every pixel for nseams seams.
+find_seam_numpy                        CRITICAL      260     3037.331    11.6820  NumPy dynamic programming: cheapest top-to-bottom vertical seam on the current image.
+numpy_order                            CRITICAL        1     3205.439  3205.4388  NumPy backend: find + remove seams one by one, recording removal order per pixel.
+SeamCarver.compute_seams               CRITICAL        1     3212.970  3212.9696  Compute ALL seams once -> order map (display orientation) + per-seam costs.
+main                                   CRITICAL        1   136430.845 136430.8447  Entry point: load image -> compute all seams once -> viewer or headless export.
+load_cpp_backend                       HIGH            1       23.374    23.3735  Load the compiled kernel through ctypes and declare its signature.
+energy_backward                        HIGH          261      552.223     2.1158  Backward energy |dI/dx|+|dI/dy| with replicated borders.
+SeamCarver.set_mode                    HIGH            0        0.000     0.0000  Switch energy model (backward/forward) and recompute every seam.
+SeamCarver.remove_seams                HIGH          516     2071.459     4.0145  Image with the first k seams removed: one boolean mask on the order map.
+SeamCarver.add_seams                   HIGH          556     6515.909    11.7193  Image enlarged by k seams: duplicate the k cheapest seams (averaged with right neighbour).
+SeamCarver.render_result               HIGH         1073     8609.751     8.0240  Result image for a signed delta: <0 remove |delta| seams, >0 add delta seams.
+Viewer.render                          HIGH         1073    16224.376    15.1206  Recompute and show all three windows for the current delta.
+Viewer.run                             HIGH            1   133040.726 133040.7257  Main loop: create windows + trackbar, redraw only when state changed, poll keys.
+compile_cpp_kernel                     MEDIUM          1       23.344    23.3435  Compile the embedded C++ kernel with g++/clang++ (cached by source hash).
+SeamCarver.__init__                    MEDIUM          1       31.450    31.4504  Store image + settings, pick backend (cpp/numpy), build rainbow LUT.
+SeamCarver.draw_overlay                MEDIUM       1073     2031.117     1.8929  Original image with the first |delta| seams painted (latest seam = yellow).
+make_demo_image                        MEDIUM          1       19.187    19.1867  Synthetic test picture (sky, sun, mountains, two pillars) so the tool runs without a photo.
+load_image                             MEDIUM          1       19.281    19.2810  Read an image (unicode-safe) and downscale so the longest side <= max_dim.
+export_images                          MEDIUM          0        0.000     0.0000  Write overlay / result / energy PNGs for a given delta.
+Viewer.__init__                        MEDIUM          1        8.241     8.2413  Viewer state: signed delta, overlay style, fixed canvas size, energy image.
+SeamCarver._w                          LOW          3218        5.156     0.0016  Swap the first two axes when seams are horizontal (self-inverse).
+SeamCarver.energy_image                LOW             1        7.992     7.9918  Colour-mapped gradient-magnitude image for the energy window.
+_put                                   LOW          6437     3989.971     0.6198  Draw outlined text (readable on any background).
+Viewer.on_trackbar                     LOW          2084       16.418     0.0079  Trackbar callback: only records the new delta; drawing happens in the main loop.
+Viewer.set_delta                       LOW             0        0.000     0.0000  Clamp + apply a new delta and sync the trackbar.
+Viewer.render_energy                   LOW          1073     1331.557     1.2410  Seam-cost curve under the energy map; vertical marker = current seam count.
+Viewer.draw_hud                        LOW          1073     2769.509     2.5811  Heads-up text on the result canvas.
+Viewer.step_play                       LOW             0        0.000     0.0000  Advance the autoplay sweep between -N and +N.
+Viewer.handle_key                      LOW             0        0.000     0.0000  Map a key press to an action; returns False when the user quits.
+parse_args                             LOW             1        4.275     4.2753  Command-line options.
+
